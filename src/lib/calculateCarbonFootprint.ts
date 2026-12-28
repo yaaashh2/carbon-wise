@@ -1,4 +1,4 @@
-export type TransportMode = "car" | "motorcycle" | "public" | "bike";
+export type TransportMode = "car" | "motorcycle" | "public" | "bike" | "none";
 export type FuelType = "petrol" | "diesel" | "electric" | "hybrid" | "none";
 export type DairyLevel = "high" | "medium" | "low" | "none";
 export type HeatingType = "electric" | "gas" | "none";
@@ -64,15 +64,18 @@ export function calculateCarbonFootprint(data: CalculatorData): CarbonBreakdown 
     },
     bike: {
       petrol: 0, diesel: 0, electric: 0, hybrid: 0, none: 0
+    },
+    none: {
+      petrol: 0, diesel: 0, electric: 0, hybrid: 0, none: 0
     }
   };
 
-  const weeklyTransportEmissions = (Number(data.weeklyDistance) || 0) * (transportFactors[data.primaryTransport]?.[data.fuelType] || 0);
+  const weeklyTransportEmissions = Math.max(0, Number(data.weeklyDistance) || 0) * (transportFactors[data.primaryTransport]?.[data.fuelType] || 0);
   const annualTransportEmissions = weeklyTransportEmissions * 52;
 
   // Flights (kg CO2e per flight)
-  const shortFlightEmissions = (Number(data.shortFlights) || 0) * 150;
-  const longFlightEmissions = (Number(data.longFlights) || 0) * 500;
+  const shortFlightEmissions = Math.max(0, Number(data.shortFlights) || 0) * 150;
+  const longFlightEmissions = Math.max(0, Number(data.longFlights) || 0) * 500;
 
   const totalTransportation = annualTransportEmissions + shortFlightEmissions + longFlightEmissions;
 
@@ -86,9 +89,9 @@ export function calculateCarbonFootprint(data: CalculatorData): CarbonBreakdown 
   // Chicken: ~6.9 kg CO2/kg -> ~1.0 kg per serving
   // Fish: ~5 kg CO2/kg -> ~0.75 kg per serving
   const weeklyMeatEmissions = 
-    ((Number(data.beefServings) || 0) * 4) +
-    ((Number(data.chickenServings) || 0) * 1.0) +
-    ((Number(data.fishServings) || 0) * 0.75);
+    (Math.max(0, Number(data.beefServings) || 0) * 4) +
+    (Math.max(0, Number(data.chickenServings) || 0) * 1.0) +
+    (Math.max(0, Number(data.fishServings) || 0) * 0.75);
   
   const annualMeatEmissions = weeklyMeatEmissions * 52;
 
@@ -107,11 +110,11 @@ export function calculateCarbonFootprint(data: CalculatorData): CarbonBreakdown 
   // Source: CEA (Central Electricity Authority, India) CO2 Baseline Database
   // India's average grid emission factor for FY22-23 is approx 0.716 kg CO2e / kWh
   const gridEmissionFactor = 0.716; 
-  const monthlyEnergyEmissions = (Number(data.monthlyElectricityKWh) || 0) * gridEmissionFactor;
+  const monthlyEnergyEmissions = Math.max(0, Number(data.monthlyElectricityKWh) || 0) * gridEmissionFactor;
   let annualEnergyEmissions = monthlyEnergyEmissions * 12;
 
   // Apply renewable percentage reduction
-  const renewableFraction = (Number(data.renewablePercentage) || 0) / 100;
+  const renewableFraction = Math.min(100, Math.max(0, Number(data.renewablePercentage) || 0)) / 100;
   annualEnergyEmissions = annualEnergyEmissions * (1 - renewableFraction);
 
   // Divide by household size to get per capita

@@ -107,15 +107,10 @@ describe('Carbon Footprint Calculator Logic', () => {
       } as unknown as CalculatorData; // Force bypass TS to test JS runtime
       
       const result = calculateCarbonFootprint(data);
-      // Logic handles non-positive values cleanly based on our `Number() || 0` fallbacks.
-      // Wait, Number(-50) is -50, which would yield negative emissions.
-      // Let's check how the function behaves. If it returns negative, our test expects it.
-      // Actually, Zod prevents negative values before it hits the store.
-      // But if the function is called directly with negatives, it's a boundary test.
-      // Let's assert it falls back or computes negative (pure math).
-      expect(result.transportation).toBe(-499); // -50 * 0.192 * 52 for petrol car... wait base transport is none. none is 0.
-      expect(result.diet).toBe(-1680); // base (400) + beef (-10 * 4 * 52) = 400 - 2080 = -1680
-      // It's a pure math function. 
+      // Negative numeric inputs are clamped to 0, leaving only baseline diet emissions
+      expect(result.transportation).toBe(0);
+      expect(result.diet).toBe(400);
+      expect(result.homeEnergy).toBe(0);
     });
 
     it('BVA: Extreme high meat and flights (Max inputs)', () => {

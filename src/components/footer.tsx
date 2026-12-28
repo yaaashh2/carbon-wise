@@ -70,13 +70,13 @@ export function Footer() {
             A modern, educational, and motivational web platform to help users understand, track, and reduce their carbon emissions.
           </p>
           <div className="flex gap-4">
-            <Link href="#" className="text-muted-foreground hover:text-primary transition-colors">
+            <Link href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter" className="text-muted-foreground hover:text-primary transition-colors">
               <Twitter className="h-5 w-5" />
             </Link>
-            <Link href="#" className="text-muted-foreground hover:text-primary transition-colors">
+            <Link href="https://github.com/yaaashh2/carbon-wise" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-muted-foreground hover:text-primary transition-colors">
               <Github className="h-5 w-5" />
             </Link>
-            <Link href="#" className="text-muted-foreground hover:text-primary transition-colors">
+            <Link href="https://www.linkedin.com/in/yash-chauhan-1a2a043bb" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-muted-foreground hover:text-primary transition-colors">
               <Linkedin className="h-5 w-5" />
             </Link>
           </div>
@@ -94,18 +94,18 @@ export function Footer() {
         <div>
           <h3 className="font-semibold mb-4 text-foreground">Resources</h3>
           <ul className="space-y-2 text-sm text-muted-foreground">
-            <li><Link href="/learn" className="hover:text-primary transition-colors">Learn center</Link></li>
-            <li><Link href="/blog" className="hover:text-primary transition-colors">Blog</Link></li>
-            <li><Link href="/faq" className="hover:text-primary transition-colors">FAQ</Link></li>
+            <li><Link href="/learn" className="hover:text-primary transition-colors">Learn Center</Link></li>
+            <li><Link href="/offset" className="hover:text-primary transition-colors">Offset Guide</Link></li>
+            <li><Link href="/stories" className="hover:text-primary transition-colors">Impact Stories</Link></li>
           </ul>
         </div>
         
         <div>
-          <h3 className="font-semibold mb-4 text-foreground">Company</h3>
+          <h3 className="font-semibold mb-4 text-foreground">Community</h3>
           <ul className="space-y-2 text-sm text-muted-foreground">
             <li><Link href="/about" className="hover:text-primary transition-colors">About Us</Link></li>
-            <li><Link href="/contact" className="hover:text-primary transition-colors">Contact</Link></li>
-            <li><Link href="/privacy" className="hover:text-primary transition-colors">Privacy Policy</Link></li>
+            <li><Link href="/pledges" className="hover:text-primary transition-colors">Eco Pledges</Link></li>
+            <li><Link href="/community" className="hover:text-primary transition-colors">Community Hub</Link></li>
           </ul>
         </div>
       </div>

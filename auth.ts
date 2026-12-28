@@ -2,6 +2,8 @@ import NextAuth from "next-auth"
 import CredentialsProvider from "next-auth/providers/credentials"
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
+  secret: process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET || "carbon-wise-local-dev-secret",
+  trustHost: true,
   providers: [
     CredentialsProvider({
       name: "Credentials",

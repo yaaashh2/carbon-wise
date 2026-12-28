@@ -2,6 +2,14 @@
 
 A full-stack **Next.js 16** and **TypeScript** platform for calculating personal carbon footprints, tracking reduction pledges, and visualizing emissions insights with interactive dashboards and automated unit + E2E test suites.
 
+## Screenshots
+
+### Landing Page
+![CarbonWise Landing Page](docs/landing.png)
+
+### Carbon Calculator Results
+![CarbonWise Calculator Results](docs/calculator-results.png)
+
 ## Features
 
 - **Carbon Footprint Calculator (`/calculate`):** Form-validated emission calculations powered by React Hook Form and Zod, with PDF export (`html2pdf.js`).

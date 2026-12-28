@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function CalculatePage() {
   return (
-    <main className="min-h-screen bg-muted/20 pb-12 pt-24">
+    <div className="min-h-screen bg-muted/20 pb-12 pt-24">
       <div className="container mx-auto px-4">
         <div className="max-w-3xl mx-auto text-center mb-8">
           <h1 className="text-4xl font-bold tracking-tight mb-4">Calculate Your Impact</h1>
@@ -20,6 +20,6 @@ export default function CalculatePage() {
           <CarbonCalculator />
         </ErrorBoundary>
       </div>
-    </main>
+    </div>
   );
 }

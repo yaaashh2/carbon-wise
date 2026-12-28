@@ -11,7 +11,7 @@ const config: Config = {
   coverageProvider: 'v8',
   testEnvironment: 'jsdom',
   setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
-  testPathIgnorePatterns: ['<rootDir>/node_modules/', '<rootDir>/.next/', '<rootDir>/tests/e2e/'],
+  testPathIgnorePatterns: ['[\\\\/]node_modules[\\\\/]', '[\\\\/]\\.next[\\\\/]', '[\\\\/]tests[\\\\/]e2e[\\\\/]'],
   moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/src/$1',
   },

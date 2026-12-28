@@ -29,7 +29,7 @@ export function StepNavigation({ onNext, onBack, nextText, nextDisabled = false 
       ) : (
         <div></div> // Empty div for flex-between spacing when no back button
       )}
-      <Button onClick={onNext} size="lg" disabled={nextDisabled} aria-label="Go to next step">
+      <Button onClick={onNext} size="lg" disabled={nextDisabled} aria-label={nextText || t("common.next")}>
         {nextText || t("common.next")}
       </Button>
     </div>
