@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CarbonWise
+
+A full-stack **Next.js 16** and **TypeScript** platform for calculating personal carbon footprints, tracking reduction pledges, and visualizing emissions insights with interactive dashboards and automated unit + E2E test suites.
+
+## Features
+
+- **Carbon Footprint Calculator (`/calculate`):** Form-validated emission calculations powered by React Hook Form and Zod, with PDF export (`html2pdf.js`).
+- **Interactive Dashboard (`/dashboard`):** Emissions analytics and breakdowns rendered with Recharts and state managed via Zustand.
+- **Community, Pledges & Leaderboard (`/community`, `/pledges`, `/leaderboard`, `/stories`, `/offset`, `/learn`):** Multi-page engagement workflows with responsive dark/light theme support (`next-themes`) and Tailwind CSS / shadcn-style UI primitives.
+- **Authentication (`/sign-in`, `/sign-up`, `auth.ts`):** Integrated authentication setup supporting NextAuth v5 and Clerk.
+- **Testing:** Unit & component test suites in `__tests__/` (`Jest` + React Testing Library) and end-to-end browser coverage in `tests/e2e/` (`Playwright`).
+
+## Tech Stack
+
+- **Framework:** Next.js 16, React 19, TypeScript
+- **Styling & Motion:** Tailwind CSS v4, Framer Motion, Lucide React
+- **State, Forms & Charts:** Zustand, React Hook Form, Zod, Recharts
+- **Testing:** Jest, React Testing Library, Playwright
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts & Testing
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run lint          # Run ESLint
+npm test              # Run Jest unit & component tests
+npx playwright test   # Run Playwright E2E tests
+npm run build         # Create production build
+```
