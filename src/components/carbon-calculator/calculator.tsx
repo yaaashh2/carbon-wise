@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback, memo } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { useForm, FormProvider } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -17,7 +17,7 @@ import { useCalculatorStore } from "@/store/calculatorStore";
 import { useTranslation } from "@/hooks/useTranslation";
 
 const calculatorSchema = z.object({
-  primaryTransport: z.enum(["car", "motorcycle", "public", "bike"]),
+  primaryTransport: z.enum(["car", "motorcycle", "public", "bike", "none"]),
   weeklyDistance: z.number().min(0, "Distance must be 0 or more").default(0),
   fuelType: z.enum(["petrol", "diesel", "electric", "hybrid", "none"]),
   shortFlights: z.number().min(0).default(0),
@@ -34,9 +34,19 @@ const calculatorSchema = z.object({
 
 const STEPS = 4;
 
+function getFieldsForStep(step: number): string[] {
+  switch (step) {
+    case 1: return ["primaryTransport", "weeklyDistance", "fuelType", "shortFlights", "longFlights"];
+    case 2: return ["beefServings", "chickenServings", "fishServings", "dairyLevel"];
+    case 3: return ["householdSize", "monthlyElectricityKWh", "heatingType", "renewablePercentage"];
+    default: return [];
+  }
+}
+
 export function CarbonCalculator() {
   const { data: storeData, currentStep, setData, setStep, reset: resetStore } = useCalculatorStore();
   const [isLoaded, setIsLoaded] = useState(false);
+  const didHydrate = useRef(false);
   const { t } = useTranslation();
 
   const methods = useForm<CalculatorData>({
@@ -45,8 +55,10 @@ export function CarbonCalculator() {
     mode: "onChange",
   });
 
-  // Handle hydration for Zustand persist
+  // Handle hydration for Zustand persist once on mount
   useEffect(() => {
+    if (didHydrate.current) return;
+    didHydrate.current = true;
     try {
       if (storeData) {
         // Validate storeData against schema before using to prevent crashes from corrupted localStorage
@@ -61,7 +73,7 @@ export function CarbonCalculator() {
       resetStore();
     }
     setIsLoaded(true);
-  }, [storeData, methods, resetStore]); // Run only once on mount to hydrate the form with persisted store data
+  }, [storeData, methods, resetStore]);
 
   const handleNext = useCallback(async () => {
     const fieldsToValidate = getFieldsForStep(currentStep);
@@ -84,15 +96,6 @@ export function CarbonCalculator() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, [currentStep, setStep]);
-
-  const getFieldsForStep = (step: number): string[] => {
-    switch (step) {
-      case 1: return ["primaryTransport", "weeklyDistance", "fuelType", "shortFlights", "longFlights"];
-      case 2: return ["beefServings", "chickenServings", "fishServings", "dairyLevel"];
-      case 3: return ["householdSize", "monthlyElectricityKWh", "heatingType", "renewablePercentage"];
-      default: return [];
-    }
-  };
 
   if (!isLoaded) return <div className="h-96 flex items-center justify-center" aria-live="polite"><Leaf className="h-8 w-8 text-primary animate-pulse" /></div>;
 

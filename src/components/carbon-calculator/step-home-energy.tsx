@@ -4,7 +4,6 @@ import React, { memo } from "react";
 import { useFormContext, Controller } from "react-hook-form";
 import { CalculatorData } from "@/lib/calculateCarbonFootprint";
 import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Home, Users, Zap, Sun } from "lucide-react";
@@ -33,7 +32,7 @@ export const StepHomeEnergy = memo(function StepHomeEnergy({ onNext, onBack }: {
             control={control}
             name="householdSize"
             render={({ field }) => (
-              <Slider min={1} max={10} step={1} value={[field.value || 0]} onValueChange={(vals: any) => field.onChange(vals[0])} />
+              <Slider min={1} max={10} step={1} value={[field.value || 0]} onValueChange={(vals: number | readonly number[]) => field.onChange(Array.isArray(vals) ? vals[0] : vals)} />
             )}
           />
           <p className="text-xs text-muted-foreground">Home energy emissions are divided equally among household members.</p>
@@ -49,7 +48,7 @@ export const StepHomeEnergy = memo(function StepHomeEnergy({ onNext, onBack }: {
             control={control}
             name="monthlyElectricityKWh"
             render={({ field }) => (
-              <Slider min={0} max={2000} step={50} value={[field.value || 0]} onValueChange={(vals: any) => field.onChange(vals[0])} />
+              <Slider min={0} max={2000} step={50} value={[field.value || 0]} onValueChange={(vals: number | readonly number[]) => field.onChange(Array.isArray(vals) ? vals[0] : vals)} />
             )}
           />
           <p className="text-xs text-muted-foreground">Tip: Check your recent utility bill. Average Indian household uses around 150-250 kWh/month.</p>
@@ -86,14 +85,14 @@ export const StepHomeEnergy = memo(function StepHomeEnergy({ onNext, onBack }: {
             control={control}
             name="renewablePercentage"
             render={({ field }) => (
-              <Slider min={0} max={100} step={5} value={[field.value || 0]} onValueChange={(vals: any) => field.onChange(vals[0])} />
+              <Slider min={0} max={100} step={5} value={[field.value || 0]} onValueChange={(vals: number | readonly number[]) => field.onChange(Array.isArray(vals) ? vals[0] : vals)} />
             )}
           />
           <p className="text-xs text-muted-foreground">What percentage of your electricity comes from solar/wind? (e.g. rooftop solar)</p>
         </div>
       </div>
 
-      <StepNavigation onNext={onNext} onBack={onBack} nextText={t("calculator.energy.continue")} />
+      <StepNavigation onNext={onNext} onBack={onBack} nextText={t("calculator.home.calculate")} />
     </div>
   );
 });

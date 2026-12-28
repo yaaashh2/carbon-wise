@@ -9,6 +9,7 @@ export interface IPledge {
   id: string;
   title: string;
   description: string;
+  impact: number;
   isCompleted: boolean;
   createdAt: Date;
 }

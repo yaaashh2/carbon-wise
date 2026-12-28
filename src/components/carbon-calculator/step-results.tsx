@@ -6,7 +6,7 @@ import confetti from "canvas-confetti";
 import { motion } from "framer-motion";
 import { CalculatorData, calculateCarbonFootprint, AVERAGE_ANNUAL_EMISSIONS_KG } from "@/lib/calculateCarbonFootprint";
 import { Button } from "@/components/ui/button";
-import { Share2, RefreshCw, Car, Utensils, Zap, Leaf } from "lucide-react";
+import { RefreshCw, Car, Utensils, Zap, Leaf } from "lucide-react";
 import dynamic from "next/dynamic";
 const EcoCoachChat = dynamic(() => import("@/components/ai-coach/eco-coach-chat").then(mod => mod.EcoCoachChat), { ssr: false });
 import { useRouter } from "next/navigation";
@@ -30,12 +30,13 @@ export const StepResults = memo(function StepResults({ onRecalculate }: { onReca
     // Only import html2pdf dynamically on client side
     const html2pdf = (await import('html2pdf.js')).default;
     const element = document.getElementById('report-container');
+    if (!element) return;
     const opt = {
       margin:       1,
       filename:     'Carbon_Footprint_Report.pdf',
-      image:        { type: 'jpeg', quality: 0.98 },
+      image:        { type: 'jpeg' as const, quality: 0.98 },
       html2canvas:  { scale: 2, useCORS: true },
-      jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+      jsPDF:        { unit: 'in' as const, format: 'letter' as const, orientation: 'portrait' as const }
     };
     html2pdf().set(opt).from(element).save();
   };

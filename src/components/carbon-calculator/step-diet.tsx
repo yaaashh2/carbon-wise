@@ -1,14 +1,12 @@
 "use client";
 
-import React from "react";
 import React, { memo } from "react";
 import { useFormContext, Controller } from "react-hook-form";
 import { CalculatorData } from "@/lib/calculateCarbonFootprint";
 import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Utensils, Egg, Milk, Fish, Beef, Drumstick } from "lucide-react";
+import { Utensils, Milk, Fish, Beef, Drumstick } from "lucide-react";
 import { useTranslation } from "@/hooks/useTranslation";
 import { StepNavigation } from "@/components/common/step-navigation";
 
@@ -38,7 +36,7 @@ export const StepDiet = memo(function StepDiet({ onNext, onBack }: { onNext: () 
                 control={control}
                 name="beefServings"
                 render={({ field }) => (
-                  <Slider min={0} max={14} step={1} value={[field.value || 0]} onValueChange={(vals: any) => field.onChange(vals[0])} />
+                  <Slider min={0} max={14} step={1} value={[field.value || 0]} onValueChange={(vals: number | readonly number[]) => field.onChange(Array.isArray(vals) ? vals[0] : vals)} />
                 )}
               />
             </div>
@@ -52,7 +50,7 @@ export const StepDiet = memo(function StepDiet({ onNext, onBack }: { onNext: () 
                 control={control}
                 name="chickenServings"
                 render={({ field }) => (
-                  <Slider min={0} max={14} step={1} value={[field.value || 0]} onValueChange={(vals: any) => field.onChange(vals[0])} />
+                  <Slider min={0} max={14} step={1} value={[field.value || 0]} onValueChange={(vals: number | readonly number[]) => field.onChange(Array.isArray(vals) ? vals[0] : vals)} />
                 )}
               />
             </div>
@@ -66,7 +64,7 @@ export const StepDiet = memo(function StepDiet({ onNext, onBack }: { onNext: () 
                 control={control}
                 name="fishServings"
                 render={({ field }) => (
-                  <Slider min={0} max={14} step={1} value={[field.value || 0]} onValueChange={(vals: any) => field.onChange(vals[0])} />
+                  <Slider min={0} max={14} step={1} value={[field.value || 0]} onValueChange={(vals: number | readonly number[]) => field.onChange(Array.isArray(vals) ? vals[0] : vals)} />
                 )}
               />
             </div>
